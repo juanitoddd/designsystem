@@ -21,9 +21,10 @@ const config: StorybookConfig = {
     {
       name: '@designsystem/addon',
       options: {
-          patternDocType: 'src/**/*.ts'
+        patternDocType: 'stories/**/*.@(ts|tsx)'
       }
-    }
+    },
+    '@designsystem/token'
   ],
   "framework": {
     "name": getAbsolutePath('@storybook/react-vite'),
