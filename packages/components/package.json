@@ -1,0 +1,48 @@
+{
+  "name": "@designsystem/components",
+  "version": "0.1.0",
+  "description": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juanitoddd/designsystem.git"
+  },
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "prebuild": "rimraf dist",
+    "build": "rollup -c",
+    "build:watch": "rollup -c -w"
+  },
+  "peerDependencies": {
+    "storybook": "^9.1.2",
+    "@designsystem/json": "^0.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@designsystem/json": "^0.1.0",
+    "@rollup/plugin-commonjs": "^28.0.6",
+    "@rollup/plugin-node-resolve": "^16.0.1",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^12.1.4",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "rimraf": "^4.4.1",
+    "rollup": "^4.46.4",
+    "rollup-plugin-dts": "^6.2.3",
+    "rollup-plugin-peer-deps-external": "^2.2.4",
+    "typescript": "^5.9.2"
+  },
+  "author": {
+    "name": "Juan David Diaz"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/juanitoddd/designsystem/issues"
+  },
+  "homepage": "https://github.com/juanitoddd/designsystem#readme"
+}

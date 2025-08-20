@@ -1,0 +1,36 @@
+{
+  "name": "@designsystem/addon",
+  "version": "0.1.0",
+  "description": "Storybook addon to document exported declarations from ts files",
+  "keywords": [
+    "typescript",
+    "documentation",
+    "storybook",
+    "design system"
+  ],
+  "main": "lib/preset.js",
+  "files": [
+    "lib/preset.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juanitoddd/designsystem.git"
+  },
+  "author": {
+    "name": "Juan David Diaz"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/juanitoddd/designsystem/issues"
+  },
+  "homepage": "https://github.com/juanitoddd/designsystem#readme",
+  "dependencies": {
+    "@designsystem/components": "^0.1.0",
+    "@designsystem/json": "^0.1.0",
+    "fs-extra": "^11.3.1",
+    "glob": "^8.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "storybook": "^9.1.2"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "root",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "example/*"
+  ],
+  "scripts": {    
+    "pre-commit": "npm run lint && npm run test",
+    "prepublishOnly": "npm run build",
+    "publish": "lerna publish --no-private",    
+    "build": "lerna run build",
+    "build:watch": "lerna run build:watch",
+    "test": "lerna run test",
+    "start": "npm run build && lerna run start --scope=storybook-app"
+  },
+  "author": {
+    "name": "Juan David Diaz"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juanitoddd/designsystem.git"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/juanitoddd/designsystem/issues"
+  },
+  "homepage": "https://github.com/juanitoddd/designsystem#readme",
+  "dependencies": {},
+  "devDependencies": {
+    "lerna": "^8.2.3"
+  }
+}
