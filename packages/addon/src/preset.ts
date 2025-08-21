@@ -1,4 +1,4 @@
-import { designsystem } from '@designsystem/json'
+import { extractTypes } from '@designsystem/extract'
 import fs from 'fs-extra'
 import path from 'path'
 import { glob } from 'glob'
@@ -23,10 +23,10 @@ export const managerEntries = (entry = [], options: any) => {
     throw new Error('patternDocType is required as an option');
   }        
   const filesToParse = glob.sync(options.patternDocType, { ignore: ['*.d.ts', '**/node_modules/**'] });
-  const doc = designsystem(filesToParse, options.compilerOptions);
+  const types = extractTypes(filesToParse, options.compilerOptions);
   const outputDir = path.join(__dirname, '..', '/output')  
   fs.ensureDirSync(outputDir);
-  fs.writeJsonSync(path.join(outputDir, 'doc.json'), doc);  
+  fs.writeJsonSync(path.join(outputDir, 'types.json'), types);  
   return entry;
   // return [...entry, require.resolve('path-to-third-party-addon')];
 };

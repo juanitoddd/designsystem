@@ -6,7 +6,7 @@ import { useChannel } from "storybook/manager-api";
 import { styled, useTheme } from "storybook/theming";
 
 import { InterfaceDoc } from '@designsystem/components';
-import doc from 'output/doc.json' with {type: 'json'};
+import allTypes from 'output/types.json' with {type: 'json'};
 
 import { EVENTS } from "../constants";
 import { List } from "./List";

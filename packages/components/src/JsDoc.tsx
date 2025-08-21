@@ -1,5 +1,5 @@
 import { A, UL, LI } from 'storybook/internal/components';
-import { Link } from '@designsystem/json';
+import { Link } from '@designsystem/extract';
 
 interface LinksProps {
     links: Link[];

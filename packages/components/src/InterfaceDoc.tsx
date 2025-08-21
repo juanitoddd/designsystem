@@ -1,5 +1,5 @@
 import { H3, H4, Table, P, Code } from 'storybook/internal/components';
-import { InterfaceDeclaration } from '@designsystem/json';
+import { InterfaceDeclaration } from '@designsystem/extract';
 
 import { Badge } from './Badge';
 import { Links } from './JsDoc';

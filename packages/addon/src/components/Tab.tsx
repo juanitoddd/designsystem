@@ -7,7 +7,7 @@ import _ from 'lodash';
 import { KEY } from "../constants";
 
 import { InterfaceDoc } from '@designsystem/components';
-import doc from 'output/doc.json' with {type: 'json'};
+import allTypes from 'output/types.json' with {type: 'json'};
 
 interface TabProps {
   active: boolean;
@@ -42,14 +42,14 @@ export const Tab: React.FC<TabProps> = ({ active, api }) => {
     if(wrapper) wrapper.style.display = 'block';
   }, []);
     
-  const typeDocs: any = doc  
+  const typesJson: any = allTypes  
   const re = /([^/]+)\.stories\.ts$/;
   const name = storyData.importPath.match(re)?.[1]; // Component Name
   let types: any = {}
   let safeName: string = ''
   if (name) {        
     safeName = _.upperFirst(_.camelCase(name))    
-    types = typeDocs[safeName]    
+    types = typesJson[safeName]    
   }
   // https://storybook.js.org/docs/react/addons/addons-api#useparameter
   const config = useParameter<string>(

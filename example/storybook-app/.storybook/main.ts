@@ -19,7 +19,7 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-a11y"),
     getAbsolutePath("@storybook/addon-vitest"),
     {
-      name: '@designsystem/token',
+      name: '@designsystem/addon',
       options: { patternDocType: 'stories/**/*.types.ts'}
     },    
   ],

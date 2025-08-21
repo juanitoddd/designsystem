@@ -26,7 +26,7 @@ function visit(node: ts.Node, checker: ts.TypeChecker): ExportedDeclarations {
   return {};
 }
 
-export function designsystem(filesPath: string[], options?: ts.CompilerOptions): ExportedDeclarations {
+export function extractTypes(filesPath: string[], options?: ts.CompilerOptions): ExportedDeclarations {
   // Don't need particular options
   options = options || {};
 
