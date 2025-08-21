@@ -1,4 +1,5 @@
 import ts from 'typescript';
+import _ from 'lodash';
 
 import { ExportedDeclarations } from './Declarations';
 import { serializeVariableStatement, serializeInterface } from './serialize';
@@ -7,49 +8,57 @@ import { isNodeExported } from './utils';
 export * from './Declarations';
 
 function visit(node: ts.Node, checker: ts.TypeChecker): ExportedDeclarations {
-    // Only consider exported nodes
-    if (!isNodeExported(node)) {
-        return {};
-    }
-
-    if (ts.isVariableStatement(node)) {
-        // Eg: export const foo = 1;
-        return serializeVariableStatement(node, checker);
-    } else if (ts.isInterfaceDeclaration(node)) {
-        // Eg: export interface Foo { bar: string }
-        const interfaceSerialized = serializeInterface(node, checker);
-        return {
-            [interfaceSerialized.name]: interfaceSerialized
-        };
-    }
+  // Only consider exported nodes
+  if (!isNodeExported(node)) {
     return {};
+  }
+
+  if (ts.isVariableStatement(node)) {
+    // Eg: export const foo = 1;
+    return serializeVariableStatement(node, checker);
+  } else if (ts.isInterfaceDeclaration(node)) {
+    // Eg: export interface Foo { bar: string }
+    const interfaceSerialized = serializeInterface(node, checker);
+    return {
+      [interfaceSerialized.name]: interfaceSerialized
+    };
+  }
+  return {};
 }
 
 export function designsystem(filesPath: string[], options?: ts.CompilerOptions): ExportedDeclarations {
-    // Don't need particular options
-    options = options || {};
+  // Don't need particular options
+  options = options || {};
 
-    const program: ts.Program = ts.createProgram(filesPath, options);
-    const checker = program.getTypeChecker();
-    let exportedDeclarations: ExportedDeclarations = {};
-    const filesParsed: string[] = [];
+  const program: ts.Program = ts.createProgram(filesPath, options);
+  const checker = program.getTypeChecker();
+  let exportedDeclarations: ExportedDeclarations = {};
+  let allTypes: any = {};
+  const re = /([^/]+)\.types\.ts$/;
+  const filesParsed: string[] = [];
 
-    // Visit every sourceFile in the program
-    for (const sourceFile of program.getSourceFiles()) {
-        if (!sourceFile.isDeclarationFile) {
-            filesParsed.push(sourceFile.fileName);
-            // eslint-disable-next-line no-loop-func
-            ts.forEachChild(sourceFile, (node: ts.Node) => {
-                const declaration = visit(node, checker);
-                exportedDeclarations = { ...exportedDeclarations, ...declaration };
-            });
-        }
+  // Visit every sourceFile in the program
+  for (const sourceFile of program.getSourceFiles()) {
+    if (!sourceFile.isDeclarationFile) {
+      filesParsed.push(sourceFile.fileName);
+      // eslint-disable-next-line no-loop-func
+      let componentTypes: any = {};
+      ts.forEachChild(sourceFile, (node: ts.Node) => {
+        const declaration = visit(node, checker);        
+        componentTypes = { ...componentTypes, ...declaration };        
+      });
+      const name = sourceFile.fileName.match(re)?.[1]; // Component Name
+      if (name) {        
+        const safeName = _.upperFirst(_.camelCase(name))
+        allTypes[safeName] = { ...componentTypes }
+      }
     }
+  }
+  
+  if (filesParsed.length !== filesPath.length) {
+    const filesNotParsed = filesPath.filter((file) => !filesParsed.includes(file));
+    throw new Error(`Unable to find following files: ${filesNotParsed.join(', ')}`);
+  }
 
-    if (filesParsed.length !== filesPath.length) {
-        const filesNotParsed = filesPath.filter((file) => !filesParsed.includes(file));
-        throw new Error(`Unable to find following files: ${filesNotParsed.join(', ')}`);
-    }
-
-    return exportedDeclarations;
+  return allTypes;
 }

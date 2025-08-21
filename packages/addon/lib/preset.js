@@ -7,16 +7,12 @@ module.exports = {
   managerEntries: function managerEntries(entry = [], options) {
     if (options.patternDocType == null) {
       throw new Error('patternDocType is required as an option');
-    }    
-        
+    }        
     const filesToParse = glob.sync(options.patternDocType);
-    const doc = designsystem(filesToParse, options.compilerOptions);    
+    const doc = designsystem(filesToParse, options.compilerOptions);
     fs.ensureDirSync('node_modules/.cache/designsystem');
     fs.writeJsonSync('node_modules/.cache/designsystem/doc.json', doc);
-
-    fs.ensureDirSync('public');
-    fs.writeJsonSync('public/doc.json', doc);
-
+    console.log("__dirname",__dirname)
     return entry;
   }
 };

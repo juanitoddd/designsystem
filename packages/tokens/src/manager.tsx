@@ -16,24 +16,24 @@ addons.register(ADDON_ID, (api) => {
   // Register a tool
   addons.add(TOOL_ID, {
     type: types.TOOL,
-    title: "My addon",
-    match: ({ viewMode, tabId }) =>
-      !!((viewMode && viewMode.match(/^(story)$/)) || tabId === TAB_ID),
+    title: "Design Tool",
+    match: ({ viewMode, tabId }) => !!((viewMode && viewMode.match(/^(story)$/)) || tabId === TAB_ID),    
     render: () => <Tool api={api} />,
   });
 
   // Register a panel
   addons.add(PANEL_ID, {
     type: types.PANEL,
-    title: "My addon",
+    title: "Design System",
     match: ({ viewMode }) => viewMode === "story",
-    render: ({ active }) => <Panel active={active} />,
+    render: ({ active }) => <Panel active={!!active} />,
   });
 
   // Register a tab
   addons.add(TAB_ID, {
     type: types.TAB,
-    title: "My addon",
-    render: ({ active }) => <Tab active={active} />,
+    title: "Types",
+    match: ({ path }) => !!(path.match(/story/)),
+    render: ({ active }) => <Tab active={!!active} api={api} />,
   });
 });

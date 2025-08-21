@@ -19,12 +19,9 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-a11y"),
     getAbsolutePath("@storybook/addon-vitest"),
     {
-      name: '@designsystem/addon',
-      options: {
-        patternDocType: 'stories/**/*.@(ts|tsx)'
-      }
-    },
-    '@designsystem/token'
+      name: '@designsystem/token',
+      options: { patternDocType: 'stories/**/*.types.ts'}
+    },    
   ],
   "framework": {
     "name": getAbsolutePath('@storybook/react-vite'),
